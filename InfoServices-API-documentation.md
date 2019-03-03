@@ -1,10 +1,12 @@
 Adamant InfoServices API позволяет получать основные котировки криптовалютных и фиатных пар в режиме реального времени.
 ### Для получения всех имеющихся котировок необходимо отправить GET запрос:
 ```
-**Request:**
-curl https://api.domain.com/get```
+Request:
+curl https://api.domain.com/get
 ```
-**Response:**
+
+```
+Response:
  {
  "success": true,
   "date": 1551646782431,
@@ -20,9 +22,11 @@ curl https://api.domain.com/get```
 ### Для получения котировок по конкретному коину (или нескольким коинам), неохоимо передать значения в переменной _coin_
 ```
 **Request:**
-curl https://api.domain.com/get?coin=ADM,CNY```
+curl https://api.domain.com/get?coin=ADM,CNY
 ```
-**Response:**
+
+```
+Response:
  {
  "success": true,
   "date": 1551646782431,
