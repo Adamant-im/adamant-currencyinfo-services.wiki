@@ -1,42 +1,51 @@
-Adamant InfoServices API позволяет получать основные котировки криптовалютных и фиатных пар в режиме реального времени.
-### Для получения всех имеющихся котировок необходимо отправить GET запрос:
-```
-Request:
-curl https://api.domain.com/get
-```
+ADAMANT InfoServices stores all rates in local database, which is updated from MOEX (fiat) and Coinmarketcap (crypto) with `refreshInterval` frequency.
+
+The only available endpoint is `get`, it allows to fetch latest available rates, all of them, or specific ones.
 
 ```
+https://api.domain.com/get[?coin=list]
+```
+
+`coin` is optional argument, allowing to provide only specific tickers `list`, comma-separated.
+
+Example to get all latest available tickers for ADM and CNY:
+
+```
+http://167.114.113.172:36668/get?coin=ADM,CNY
+```
+
 Response:
+```
  {
- "success": true,
-  "date": 1551646782431,
-  "result": {
-    "USD/RUB": 65.86825,
-    "RUB/USD": 0.01518182,
-    .....................
-    "AT/ETH": 0.00002025,
-    "TUSD/ETH": 0.00761325
+ 	"success": true,
+ 	"date": 1551646782431,
+ 	"result": {
+ 		"ADM/JPY": 0.01509405,
+ 		"ADM/BTC": 0.00000353,
+ 		"CNY/RUB": 9.8435,
+ 		...,
+ 		"USD/CNY": 6.69154772,
+ 		"BTC/CNY": 25792.65683239,
+ 	}
 }
 ```
 
-### Для получения котировок по конкретному коину (или нескольким коинам), необходимо передать значения в переменной _coin_
+Example to get all latest available tickers for all coins:
+
 ```
-Request:
-curl https://api.domain.com/get?coin=ADM,CNY
+http://167.114.113.172:36668/get
 ```
 
 ```
-Response:
  {
- "success": true,
-  "date": 1551646782431,
-  "result": {
-    "ADM/JPY": 0.01509405,
-    "ADM/BTC": 0.00000353,
-    "CNY/RUB": 9.8435,
-    ...................
-    "USD/CNY": 6.69154772,
-    "BTC/CNY": 25792.65683239,
+ 	"success": true,
+ 	"date": 1551646782431,
+ 	"result": {
+ 		"USD/RUB": 65.86825,
+ 		"RUB/USD": 0.01518182,
+ 		...,
+ 		"AT/ETH": 0.00002025,
+ 		"TUSD/ETH": 0.00761325
+ 	}
 }
 ```
-В ответе будут возвращены котировки всех торговых пар, в которых участвует коин.
