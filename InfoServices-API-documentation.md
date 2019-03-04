@@ -3,7 +3,7 @@ ADAMANT InfoServices stores all rates in local database, which is updated from M
 The only available endpoint is `get`, it allows to fetch latest available rates, all of them, or specific ones.
 
 ```
-https://api.domain.com/get[?coin=list]
+protocol://api.domain.com/get[?coin=list]
 ```
 
 `coin` is optional argument, allowing to provide only specific tickers `list`, comma-separated.
@@ -36,6 +36,7 @@ Example to get all latest available tickers for all coins:
 http://167.114.113.172:36668/get
 ```
 
+Response:
 ```
  {
  	"success": true,
