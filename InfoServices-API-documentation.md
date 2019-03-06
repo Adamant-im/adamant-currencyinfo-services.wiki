@@ -1,5 +1,9 @@
 ADAMANT InfoServices stores all rates in local database, which is updated from MOEX (fiat) and Coinmarketcap (crypto) with `refreshInterval` frequency.
 
+## get
+
+### Request
+
 The only available endpoint is `get`, it allows to fetch latest available rates, all of them, or specific ones.
 
 ```
@@ -7,6 +11,30 @@ protocol://api.domain.com/get[?coin=list]
 ```
 
 `coin` is optional argument, allowing to provide only specific tickers `list`, comma-separated.
+
+### Response
+
+`get` response format:
+
+Response:
+```
+ {
+ 	"success": BOOLEAN,
+ 	"date": UNIXTIME_MS,
+ 	"result": {
+ 		"PAIR1": VALUE,
+ 		...,
+ 		"PAIR_N": 0.00000353
+ 	}
+}
+```
+
+Types used:
+- `BOOLEAN` — a boolean type, `true` or `false`
+- `UNIXTIME_MS` — unixtime in ms. Divide by 1000 to get `unixtime` value
+- `VALUE` — float ticker rate for `PAIR`. You should also expect values like `5.3e-7`
+
+### Examples
 
 Example to get all latest available tickers for ADM and CNY:
 
