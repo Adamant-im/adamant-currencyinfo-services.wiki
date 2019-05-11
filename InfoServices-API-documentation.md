@@ -127,4 +127,4 @@ Response:
          ]
      }
 ```
-
+All requests `/getHistory` may has field `&coin=ADM`.
