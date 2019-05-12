@@ -89,7 +89,7 @@ Offers historical rates.
 ```
 
 You must specify `params`, at least one parameter is necessary:
-- `timestamp` — get rates nearest to value in `UNIXTIME` (sec)
+- `timestamp` — get rates nearest to value in `UNIXTIME` (sec). Depending on InfoServices parameters and stored data, nearest rates can differ in a hour or more. Client should calculate time difference between request and result timestamps and do its own behaviour.
 - `from` — fetch records starting from value in `UNIXTIME` (sec)
 - `to` — fetch records up to value in `UNIXTIME` (sec)
 - `limit` — records to retrieve. Maximum is `50`
@@ -146,6 +146,8 @@ Response:
   ]
 }
 ```
+
+Time difference is 1557525409-1557521811=3598 seconds (~60 minutes) for returned rates.
 
 Get all rates between `1557525409` and `1557535409` timestamps with 2 records limit:
 
