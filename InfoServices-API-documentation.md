@@ -24,7 +24,7 @@ Response:
  	"result": {
  		"PAIR1": VALUE,
  		...,
- 		"PAIR_N": 0.00000353
+ 		"PAIR_N": VALUE
  	}
 }
 ```
@@ -98,21 +98,17 @@ You must specify `params`, at least one parameter is necessary:
 Response is similar to `get`:
 ```
 {
-  "success": true,
-  "date": 1557639105856,
+  "success": BOOLEAN,
+  "date": UNIXTIME_MS,
   "result": [
     {
-      "_id": "5cd7299fff5980058cebdceb",
+      "_id": STRING,
       "tickers": {
-        "ADM/USD": 0.03011223,
-        "ADM/RUB": 1.96115985,
-        "ADM/EUR": 0.02688229,
-        "ADM/CNY": 0.20478986,
-        "ADM/JPY": 3.32195872,
-        "ADM/BTC": 0.00000478,
-        "ADM/ETH": 0.00017551
+ 	  "PAIR1": VALUE,
+ 	  ...,
+ 	  "PAIR_N": VALUE
       },
-      "date": 1557521811231
+      "date": UNIXTIME_MS
     }
   ]
 }
@@ -120,10 +116,14 @@ Response is similar to `get`:
 
 Where `results` array includes all of requested historical data. Field `id` is internal record identifier.
 
-### Request
+### Examples
+
+Get rates for ADM token nearest to `1557525409` timestamp:
+
 ```
 /getHistory?timestamp=1557525409&coin=ADM
 ```
+
 Response:
 ```
 {
@@ -146,4 +146,44 @@ Response:
   ]
 }
 ```
-All requests `/getHistory` may has field `&coin=ADM`.
+
+Get all rates between `1557525409` and `1557535409` timestamps with 2 records limit:
+
+```
+/getHistory?from=1557525409&to=1557535409&limit=2
+```
+
+Response:
+```
+{
+  "success": true,
+  "date": 1557641417204,
+  "result": [
+    {
+      "_id": "5cd7299fff5980058cebdcee",
+      "tickers": {
+        "USD/RUB": 65.12835,
+        "RUB/USD": 0.0153543,
+        "EUR/RUB": 72.9536,
+        "USD/EUR": 0.89273662,
+        "GBR/RUB": 84.8135,
+        ...
+      },
+      "date": 1557532610294
+    },
+    {
+      "_id": "5cd7299fff5980058cebdced",
+      "tickers": {
+        "USD/RUB": 65.12835,
+        "RUB/USD": 0.0153543,
+        "EUR/RUB": 72.9536,
+        "USD/EUR": 0.89273662,
+        "GBR/RUB": 84.8135,
+        ...
+      },
+      "date": 1557529010543
+    }
+  ]
+}
+```
+
