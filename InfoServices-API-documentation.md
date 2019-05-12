@@ -4,7 +4,7 @@ ADAMANT InfoServices stores all rates in local database, which is updated from M
 
 ### Request
 
-The only available endpoint is `get`, it allows to fetch latest available rates, all of them, or specific ones.
+Endpoint `get` allows to fetch latest available rates, all of them, or specific ones.
 
 ```
 protocol://api.domain.com/get[?coin=list]
@@ -18,7 +18,7 @@ protocol://api.domain.com/get[?coin=list]
 
 Response:
 ```
- {
+{
  	"success": BOOLEAN,
  	"date": UNIXTIME_MS,
  	"result": {
@@ -44,7 +44,7 @@ http://167.114.113.172:36668/get?coin=ADM,CNY
 
 Response:
 ```
- {
+{
  	"success": true,
  	"date": 1551646782431,
  	"result": {
@@ -66,7 +66,7 @@ http://167.114.113.172:36668/get
 
 Response:
 ```
- {
+{
  	"success": true,
  	"date": 1551646782431,
  	"result": {
@@ -80,51 +80,70 @@ Response:
 ```
 ## getHistory
 
-Получение ближайшей по дате записи к timestamp (sec)
 ### Request
+
+Offers historical rates.
+
 ```
-/getHistory?timestamp=1557525409
+/getHistory?params
 ```
-Response:
+
+You must specify `params`, at least one parameter is necessary:
+- `timestamp` — get rates nearest to value in `UNIXTIME` (sec)
+- `from` — fetch records starting from value in `UNIXTIME` (sec)
+- `to` — fetch records up to value in `UNIXTIME` (sec)
+- `limit` — records to retrieve. Maximum is `50`
+- `coin` — filter response for selected coin only. Specify only one ticker.
+
+Response is similar to `get`:
 ```
- {
- 	"success": true,
- 	"date": 1551646782431,
- 	"result": [{
-            "date": 1551646782431,
-            "currences":{
-                "USD/RUB": 65.86825,
- 		"RUB/USD": 0.01518182,
- 		...,
- 		"AT/ETH": 0.00002025,
- 		"TUSD/ETH": 0.00761325
- 	}]
+{
+  "success": true,
+  "date": 1557639105856,
+  "result": [
+    {
+      "_id": "5cd7299fff5980058cebdceb",
+      "tickers": {
+        "ADM/USD": 0.03011223,
+        "ADM/RUB": 1.96115985,
+        "ADM/EUR": 0.02688229,
+        "ADM/CNY": 0.20478986,
+        "ADM/JPY": 3.32195872,
+        "ADM/BTC": 0.00000478,
+        "ADM/ETH": 0.00017551
+      },
+      "date": 1557521811231
+    }
+  ]
 }
 ```
 
-Получение котировок в диапазоне _from_ - _to_ (sec). 
-_limit_ - сколько последних записей в диапазоне отдать (не обязательный параметр, при его отсутствии массив будет содержать все записи диапазона). 
+Where `results` array includes all of requested historical data. Field `id` is internal record identifier.
+
 ### Request
 ```
-/getHistory?from=1557500093&to=1557500210&limit=10
+/getHistory?timestamp=1557525409&coin=ADM
 ```
 Response:
 ```
- {
- 	"success": true,
- 	"date": 1551646782431,
- 	"result": [{
-            "date": 1551646782431,
-            "currences":{
-                "USD/RUB": 65.86825,
- 		"RUB/USD": 0.01518182,
- 		...,
- 		"AT/ETH": 0.00002025,
- 		"TUSD/ETH": 0.00761325
- 	}, 
-         {....},
-         {....}
-         ]
-     }
+{
+  "success": true,
+  "date": 1557639105856,
+  "result": [
+    {
+      "_id": "5cd7299fff5980058cebdceb",
+      "tickers": {
+        "ADM/USD": 0.03011223,
+        "ADM/RUB": 1.96115985,
+        "ADM/EUR": 0.02688229,
+        "ADM/CNY": 0.20478986,
+        "ADM/JPY": 3.32195872,
+        "ADM/BTC": 0.00000478,
+        "ADM/ETH": 0.00017551
+      },
+      "date": 1557521811231
+    }
+  ]
+}
 ```
 All requests `/getHistory` may has field `&coin=ADM`.
