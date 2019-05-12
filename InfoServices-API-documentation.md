@@ -121,7 +121,7 @@ Where `results` array includes all of requested historical data. Field `id` is i
 Get rates for ADM token nearest to `1557525409` timestamp:
 
 ```
-/getHistory?timestamp=1557525409&coin=ADM
+http://167.114.113.172:36668/getHistory?timestamp=1557525409&coin=ADM
 ```
 
 Response:
@@ -152,7 +152,7 @@ Time difference is 1557525409-1557521811=3598 seconds (~60 minutes) for returned
 Get all rates between `1557525409` and `1557535409` timestamps with 2 records limit:
 
 ```
-/getHistory?from=1557525409&to=1557535409&limit=2
+http://167.114.113.172:36668/getHistory?from=1557525409&to=1557535409&limit=2
 ```
 
 Response:
