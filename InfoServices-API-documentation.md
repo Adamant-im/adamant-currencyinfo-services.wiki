@@ -1,4 +1,4 @@
-ADAMANT InfoServices stores all rates in local database, which is updated from MOEX (fiat) and Coinmarketcap (crypto) with `refreshInterval` frequency.
+ADAMANT InfoServices stores all rates in local database, which is updated from MOEX (fiat) and Coinmarketcap, Coingecko, CryptoCompare (crypto) with `refreshInterval` frequency. See [all the features](https://github.com/Adamant-im/adamant-currencyinfo-services).
 
 ## get
 
@@ -78,6 +78,7 @@ Response:
  	}
 }
 ```
+
 ## getHistory
 
 ### Request
@@ -147,7 +148,7 @@ Response:
 }
 ```
 
-Time difference is 1557525409-1557521811=3598 seconds (~60 minutes) for returned rates.
+You can calculate time difference as 1557525409-1557521811=3598 seconds (~60 minutes) for returned rates.
 
 Get all rates between `1557525409` and `1557535409` timestamps with 2 records limit:
 
