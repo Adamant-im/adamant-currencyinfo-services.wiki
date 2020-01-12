@@ -1,4 +1,4 @@
-ADAMANT InfoServices stores all rates in local database, which is updated from MOEX (fiat) and Coinmarketcap, Coingecko, CryptoCompare (crypto) with `refreshInterval` frequency. See [all the features](https://github.com/Adamant-im/adamant-currencyinfo-services).
+ADAMANT InfoServices stores all rates in local database, which is updated from MOEX (fiat) and Coinmarketcap, Coingecko, CryptoCompare (crypto) with `refreshInterval` frequency. See [all the features](https://github.com/Adamant-im/adamant-currencyinfo-services/blob/master/README.md).
 
 ## get
 
