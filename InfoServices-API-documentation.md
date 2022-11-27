@@ -1,4 +1,3 @@
-ADAMANT InfoServices stores all rates in local database, which is updated from MOEX (fiat) and Coinmarketcap, Coingecko, CryptoCompare (crypto) with `refreshInterval` frequency. See [all the features](https://github.com/Adamant-im/adamant-currencyinfo-services/blob/master/README.md).
 
 ## get
 
@@ -7,7 +6,7 @@ ADAMANT InfoServices stores all rates in local database, which is updated from M
 Endpoint `get` allows to fetch latest available rates, all of them, or specific ones.
 
 ```
-protocol://api.domain.com/get[?coin=list]
+http://ip:36668/get[?coin=list]
 ```
 
 `coin` is optional argument, allowing to provide only specific tickers `list`, comma-separated.
@@ -39,7 +38,7 @@ Types used:
 Example to get all latest available tickers for ADM and CNY:
 
 ```
-http://167.114.113.172:36668/get?coin=ADM,CNY
+http://ip:36668/get?coin=ADM,CNY
 ```
 
 Response:
@@ -61,7 +60,7 @@ Response:
 Example to get all latest available tickers for all coins:
 
 ```
-http://167.114.113.172:36668/get
+http://ip:36668/get
 ```
 
 Response:
@@ -86,7 +85,7 @@ Response:
 Offers historical rates.
 
 ```
-/getHistory?params
+http://ip:36668/getHistory?params
 ```
 
 You must specify `params`, at least one parameter is necessary:
@@ -122,7 +121,7 @@ Where `results` array includes all of requested historical data. Field `id` is i
 Get rates for ADM token nearest to `1557525409` timestamp:
 
 ```
-http://167.114.113.172:36668/getHistory?timestamp=1557525409&coin=ADM
+http://ip:36668/getHistory?timestamp=1557525409&coin=ADM
 ```
 
 Response:
@@ -153,7 +152,7 @@ You can calculate time difference as 1557525409-1557521811=3598 seconds (~60 min
 Get all rates between `1557525409` and `1557535409` timestamps with 2 records limit:
 
 ```
-http://167.114.113.172:36668/getHistory?from=1557525409&to=1557535409&limit=2
+http://ip:36668/getHistory?from=1557525409&to=1557535409&limit=2
 ```
 
 Response:
